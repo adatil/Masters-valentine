@@ -642,6 +642,8 @@
                             <option value="AU">Australie</option>
                             <option value="EU">Europe (Joint)</option>
                             <option value="NZ">Nouvelle-Zélande</option>
+                            <option value="SG">Singapour</option>
+                            <option value="HK">Hong Kong</option>
                             <option value="OTHER">Autre</option>
                         </select>
                     </div>
@@ -710,6 +712,8 @@
             'AU': { label: 'Australie', tagClass: 'tag-au' },
             'EU': { label: 'Europe', tagClass: 'tag-eu' },
             'NZ': { label: 'N. Zélande', tagClass: 'tag-nz' },
+            'SG': { label: 'Singapour', tagClass: 'tag-us' }, // tag-us pour bleu
+            'HK': { label: 'Hong Kong', tagClass: 'tag-au' },  // tag-au pour orange/or
             'OTHER': { label: 'International', tagClass: 'tag-other' }
         };
 
@@ -1059,6 +1063,36 @@
                 link: "https://www.uea.ac.uk/course/postgraduate/ma-creative-writing-non-fiction",
                 isFavorite: false,
                 isDefault: true
+            },
+            {
+                id: "def_ntu_singapore",
+                name: "MSc in Environmental Sustainability Science",
+                school: "Nanyang Technological University (NTU)",
+                country: "SG",
+                categories: ["conservation", "media"],
+                desc: "Master interdisciplinaire combinant sciences de la durabilité, politiques publiques et modules solides en communication scientifique (Science Communication).",
+                admission: "Consulter le site (Rentrée en Août)",
+                duration: "12 mois",
+                extra: "NTU est classée Top 15 mondial. IELTS 6.0 / TOEFL 85 requis.",
+                cost: "~27 500 €",
+                link: "https://www.ntu.edu.sg/ase",
+                isFavorite: false,
+                isDefault: true
+            },
+            {
+                id: "def_hku_hongkong",
+                name: "MSc in Environmental Management",
+                school: "University of Hong Kong (HKU)",
+                country: "HK",
+                categories: ["conservation"],
+                desc: "Programme pluridisciplinaire axé sur la gestion environnementale et le développement durable. Très ouvert aux profils sciences humaines et journalisme.",
+                admission: "Plusieurs rounds (Oct. à Avril)",
+                duration: "12 à 24 mois",
+                extra: "Très réputé en Asie. IELTS 6.0 (min. 5.5 dans chaque sous-test) / TOEFL 80 requis.",
+                cost: "~19 000 €",
+                link: "https://www.scifac.hku.hk/pg/prospective/tpg",
+                isFavorite: false,
+                isDefault: true
             }
         ];
 
@@ -1171,7 +1205,7 @@
 
             currentMasters.forEach(master => {
                 const tr = document.createElement('tr');
-                const flagMap = { 'FR': '🇫🇷', 'UK': '🇬🇧', 'US': '🇺🇸', 'NL': '🇳🇱', 'CA': '🇨🇦', 'SE': '🇸🇪', 'AU': '🇦🇺', 'EU': '🇪🇺', 'NZ': '🇳🇿', 'OTHER': '🌐' };
+                const flagMap = { 'FR': '🇫🇷', 'UK': '🇬🇧', 'US': '🇺🇸', 'NL': '🇳🇱', 'CA': '🇨🇦', 'SE': '🇸🇪', 'AU': '🇦🇺', 'EU': '🇪🇺', 'NZ': '🇳🇿', 'SG': '🇸🇬', 'HK': '🇭🇰', 'OTHER': '🌐' };
                 const flag = flagMap[master.country] || '🌐';
 
                 tr.innerHTML = `
