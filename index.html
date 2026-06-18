@@ -567,9 +567,19 @@
                 <button class="filter-btn" onclick="filterCategory('humanities', this)">Humanités &amp; Écriture</button>
             </div>
             
-            <button class="add-master-trigger" onclick="openModal()">
-                <span>+</span> Ajouter un Master
-            </button>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="filter-btn" onclick="exportUserMasters()" style="border-color: rgba(20, 184, 166, 0.4); color: var(--accent);" title="Télécharger vos masters personnalisés sous forme de fichier">
+                    📤 Exporter
+                </button>
+                <button class="filter-btn" onclick="triggerImport()" style="border-color: rgba(99, 102, 241, 0.4); color: var(--primary);" title="Charger un fichier de masters partagé">
+                    📥 Importer
+                </button>
+                <input type="file" id="importFileInput" accept=".json" onchange="importUserMasters(event)" style="display: none;">
+                
+                <button class="add-master-trigger" onclick="openModal()">
+                    <span>+</span> Ajouter un Master
+                </button>
+            </div>
         </div>
 
         <!-- Cards Grid -->
@@ -1242,6 +1252,77 @@
                 const updated = userMasters.filter(m => m.id !== id);
                 saveUserMasters(updated);
             }
+        }
+
+        // EXPORTATION en JSON
+        function exportUserMasters() {
+            const userMasters = JSON.parse(localStorage.getItem('user_added_masters')) || [];
+            if (userMasters.length === 0) {
+                alert("Vous n'avez ajouté aucun master personnalisé à exporter.");
+                return;
+            }
+
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(userMasters, null, 2));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", "masters_perso_valentine.json");
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+        }
+
+        // IMPORTATION
+        function triggerImport() {
+            document.getElementById('importFileInput').click();
+        }
+
+        function importUserMasters(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const importedData = JSON.parse(e.target.result);
+                    
+                    if (!Array.isArray(importedData)) {
+                        throw new Error("Le fichier doit contenir une liste de masters.");
+                    }
+
+                    // Validation basique
+                    const validMasters = importedData.filter(m => m && m.name && m.school && m.country);
+                    if (validMasters.length === 0) {
+                        alert("Le fichier ne contient aucun master valide.");
+                        return;
+                    }
+
+                    // Fusionner en évitant les doublons d'ID
+                    const existingUserMasters = JSON.parse(localStorage.getItem('user_added_masters')) || [];
+                    const existingIds = new Set(existingUserMasters.map(m => m.id));
+                    
+                    let newCount = 0;
+                    validMasters.forEach(master => {
+                        // Assurer un ID unique et marquer comme custom
+                        if (!master.id || existingIds.has(master.id)) {
+                            master.id = 'custom_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5);
+                        }
+                        master.isDefault = false;
+                        
+                        existingUserMasters.push(master);
+                        existingIds.add(master.id);
+                        newCount++;
+                    });
+
+                    saveUserMasters(existingUserMasters);
+                    alert(`${newCount} master(s) importé(s) avec succès !`);
+                    
+                } catch (err) {
+                    alert("Erreur lors de la lecture du fichier : " + err.message);
+                }
+            };
+            reader.readAsText(file);
+            // reset input
+            event.target.value = '';
         }
 
         // Échappement HTML basique contre les injections
