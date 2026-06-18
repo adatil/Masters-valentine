@@ -78,12 +78,27 @@
             margin: 0 auto;
         }
 
-        /* Filter Controls */
+        /* Action bar & Filters */
+        .controls-row {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        @media (min-width: 768px) {
+            .controls-row {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+
         .filters {
             display: flex;
             justify-content: center;
             gap: 10px;
-            margin-bottom: 30px;
             flex-wrap: wrap;
         }
 
@@ -111,6 +126,28 @@
             background: var(--danger);
             border-color: var(--danger);
             box-shadow: 0 0 15px rgba(244, 63, 94, 0.4);
+        }
+
+        .add-master-trigger {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px var(--primary-glow);
+            transition: all 0.3s ease;
+        }
+
+        .add-master-trigger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
         }
 
         /* Programs Grid */
@@ -155,6 +192,29 @@
             animation: pulse 2s infinite alternate;
         }
 
+        .delete-card-btn {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(244, 63, 94, 0.1);
+            border: 1px solid rgba(244, 63, 94, 0.2);
+            color: var(--danger);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .delete-card-btn:hover {
+            background: var(--danger);
+            color: #fff;
+            transform: scale(1.1);
+        }
+
         @keyframes pulse {
             0% { transform: scale(1); }
             100% { transform: scale(1.15); }
@@ -162,6 +222,7 @@
 
         .card-header {
             margin-bottom: 15px;
+            padding-right: 40px;
         }
 
         .card-tag {
@@ -185,13 +246,13 @@
         .tag-se { color: #fb923c; border-color: rgba(251, 146, 60, 0.2); }
         .tag-eu { color: #818cf8; border-color: rgba(129, 140, 248, 0.2); }
         .tag-nz { color: #f43f5e; border-color: rgba(244, 63, 94, 0.2); }
+        .tag-other { color: #9ca3af; border-color: rgba(156, 163, 175, 0.2); }
 
         .card h3 {
             font-family: 'Outfit', sans-serif;
             font-size: 1.25rem;
             color: #fff;
             margin-bottom: 4px;
-            padding-right: 20px;
         }
 
         .card-school {
@@ -257,6 +318,7 @@
             justify-content: center;
             gap: 6px;
             margin-top: 15px;
+            margin-right: 42px;
             padding: 10px;
             border-radius: 10px;
             background: rgba(255, 255, 255, 0.05);
@@ -272,6 +334,17 @@
             background: var(--primary);
             border-color: var(--primary);
             box-shadow: 0 4px 12px var(--primary-glow);
+        }
+
+        /* Section Title */
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin: 40px 0 20px 0;
+            background: linear-gradient(135deg, #fff 60%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         /* Comparison Table Section */
@@ -317,6 +390,153 @@
             background: rgba(255, 255, 255, 0.02);
         }
 
+        /* Modal styling */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(11, 15, 25, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #111827;
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px var(--primary-glow);
+            animation: modalSlide 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes modalSlide {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .modal-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .modal-close:hover {
+            color: #fff;
+        }
+
+        /* Form styling */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px;
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 5px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            color: var(--text-main);
+        }
+
+        .checkbox-label input {
+            accent-color: var(--primary);
+            width: 16px;
+            height: 16px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+            transform: translateY(-1px);
+        }
+
         /* Footer */
         footer {
             text-align: center;
@@ -337,521 +557,24 @@
             <p class="subtitle">La boussole des masters en Sciences de l'environnement, Journalisme, Médiation &amp; Écriture.</p>
         </header>
 
-        <!-- Filter Buttons -->
-        <div class="filters">
-            <button class="filter-btn active" onclick="filterCategory('all', this)">Tous les programmes</button>
-            <button class="filter-btn fav-btn" onclick="filterCategory('fav', this)">❤️ Mon Préféré / Coups de cœur</button>
-            <button class="filter-btn" onclick="filterCategory('media', this)">Journalisme &amp; Médias</button>
-            <button class="filter-btn" onclick="filterCategory('conservation', this)">Conservation &amp; Océanographie</button>
-            <button class="filter-btn" onclick="filterCategory('humanities', this)">Humanités &amp; Écriture</button>
+        <!-- Action bar & Filters -->
+        <div class="controls-row">
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterCategory('all', this)">Tous les programmes</button>
+                <button class="filter-btn fav-btn" onclick="filterCategory('fav', this)">❤️ Mon Préféré / Coups de cœur</button>
+                <button class="filter-btn" onclick="filterCategory('media', this)">Journalisme &amp; Médias</button>
+                <button class="filter-btn" onclick="filterCategory('conservation', this)">Conservation &amp; Océanographie</button>
+                <button class="filter-btn" onclick="filterCategory('humanities', this)">Humanités &amp; Écriture</button>
+            </div>
+            
+            <button class="add-master-trigger" onclick="openModal()">
+                <span>+</span> Ajouter un Master
+            </button>
         </div>
 
         <!-- Cards Grid -->
         <div class="programs-grid" id="programsGrid">
-            
-            <!-- OXFORD BIODIVERSITY - PREFERE -->
-            <div class="card is-favorite" data-cat="fav conservation">
-                <span class="fav-indicator">❤️ Mon préféré</span>
-                <div class="card-header">
-                    <span class="card-tag tag-uk">Royaume-Uni</span>
-                    <h3>Biodiversity, Conservation and Nature Recovery</h3>
-                    <div class="card-school">University of Oxford</div>
-                </div>
-                <p class="card-desc">Master mêlant sciences naturelles et sciences sociales. Idéal pour approfondir les enjeux de conservation et de restauration écologique.</p>
-                <div class="card-meta">
-                    <div class="meta-item">
-                        <span>Admission</span>
-                        <strong>Novembre &amp; Fin Janvier</strong>
-                    </div>
-                    <div class="meta-item">
-                        <span>Durée</span>
-                        <strong>12 mois</strong>
-                    </div>
-                </div>
-                <div class="card-extra">
-                    <strong>Infos en + :</strong> 25 places (environ 170 demandes/an).
-                </div>
-                <a href="https://www.ox.ac.uk/admissions/graduate/courses/msc-biodiversity-conservation-nature-recovery" target="_blank" class="card-btn">Lien Officiel</a>
-            </div>
-
-            <!-- EDINBURGH MARINE -->
-            <div class="card" data-cat="conservation">
-                <div class="card-header">
-                    <span class="card-tag tag-uk">Royaume-Uni</span>
-                    <h3>Marine Systems and Policies MSc</h3>
-                    <div class="card-school">University of Edinburgh</div>
-                </div>
-                <p class="card-desc">Spécialisé en sciences marines et politiques publiques. Inclut du travail de terrain et de solides connexions avec des ONG.</p>
-                <div class="card-meta">
-                    <div class="meta-item">
-                        <span>Admission</span>
-                        <strong>3 rounds (Déc, Mars, Mai)</strong>
-                    </div>
-                    <div class="meta-item">
-                        <span>Durée</span>
-                        <strong>12 à 24 mois</strong>
-                    </div>
-                </div>
-                <div class="card-extra">
-                    <strong>En bref :</strong> Fieldwork + skills (snorkelling etc) - contact avec les ONG.
-                </div>
-                <a href="https://study.ed.ac.uk/programmes/postgraduate-taught/872-marine-systems-and-policies" target="_blank" class="card-btn">Lien Officiel</a>
-            </div>
-
-            <!-- YORK SUSTAINABILITY STUDIES -->
-            <div class="card" data-cat="conservation">
-                <div class="card-header">
-                    <span class="card-tag tag-uk">Royaume-Uni</span>
-                    <h3>MA Sustainability Studies</h3>
-                    <div class="card-school">University of York</div>
-                </div>
-                <p class="card-desc">Sciences du développement durable, anthropologie, géographie, biologie, sciences de la conservation et histoire.</p>
-                <div class="card-meta">
-                    <div class="meta-item">
-                        <span>Admission</span>
-                        <strong>Au fil de l'eau</strong>
-                    </div>
-                    <div class="meta-item">
-                        <span>Durée</span>
-                        <strong>12 à 36 mois</strong>
-                    </div>
-                </div>
-                <div class="card-extra">
-                    <strong>En bref :</strong> Équivalent en MSc disponible. Recherche et statistiques +++.
-                </div>
-                <a href="https://www.york.ac.uk/study/postgraduate-taught/courses/ma-sustainability-studies/" target="_blank" class="card-btn">Lien Officiel</a>
-            </div>
-
-            <!-- LEIDEN LITERARY STUDIES -->
-            <div class="card" data-cat="humanities">
-                <div class="card-header">
-                    <span class="card-tag tag-nl">Pays-Bas</span>
-                    <h3>Literary Studies (MA)</h3>
-                    <div class="card-school">Leiden University</div>
-                </div>
-                <p class="card-desc">Littérature, Humanités, Société, Culture, Sciences du langage. Spécialisation english literature + culture ou Literature in Society.</p>
-                <div class="card-meta">
-                    <div class="meta-item">
-                        <span>Admission</span>
-                        <strong>1er Avril (pour Septembre)</strong>
-                    </div>
-                    <div class="meta-item">
-                        <span>Durée</span>
-                        <strong>12 à 24 mois</strong>
-                    </div>
-                </div>
-                <a href="https://www.universiteitleiden.nl/en/education/study-programmes/master/literary-studies" target="_blank" class="card-btn">Lien Officiel</a>
-            </div>
-
-            <!-- YORK ENVIRONMENTAL SUSTAINABILITY EDUCATION -->
-            <div class="card" data-cat="conservation humanities">
-                <div class="card-header">
-                    <span class="card-tag tag-uk">Royaume-Uni</span>
-                    <h3>MSc Environmental Sustainability Education &amp; Comm</h3>
-                    <div class="card-school">University of York</div>
-                </div>
-                <p class="card-desc">Sciences du développement durable, communication et sciences sociales. Plus axé sur l'éducation et la transmission.</p>
-                <div class="card-meta">
-                    <div class="meta-item">
-                        <span>Admission</span>
-                        <strong>Au fil de l'eau</strong>
-                    </div>
-                    <div class="meta-item">
-                        <span>Durée</span>
-                        <strong>12 mois</strong>
-                    </div>
-                </div>
-                <a href="https://www.york.ac.uk/study/postgraduate-taught/courses/msc-environmental-sustainability-communication/" target="_blank" class="card-btn">Lien Officiel</a>
-            </div>
-
-            <!-- BRISTOL ENVIRONMENTAL HUMANITIES -->
-            <div class="card" data-cat="humanities">
-                <div class="card-header">
-                    <span class="card-tag tag-uk">Royaume-Uni</span>
-                    <h3>MA Environmental Humanities</h3>
-                    <div class="card-school">University of Bristol</div>
-                </div>
-                <p class="card-desc">Humanités, Sciences de l'environnement, Sciences du comportement, philosophie et anthropologie.</p>
-                <div class="card-meta">
-                    <div class="meta-item">
-                        <span>Admission</span>
-                        <strong>Fin Août</strong>
-                    </div>
-                    <div class="meta-item">
-                        <span>Durée</span>
-                        <strong>12 à 24 mois</strong>
-                    </div>
-                </div>
-                <div class="card-extra">
-                    <strong>En bref :</strong> Plusieurs formes de comm (expositions, documentaires, podcasts, journalisme).
-                </div>
-                <a href="https://www.bristol.ac.uk/study/postgraduate/taught/ma-environmental-humanities/" target="_blank" class="card-btn">Lien Officiel</a>
-            </div>
-
-            <!-- NYU SHERP -->
-            <div class="card" data-cat="media">
-                <div class="card-header">
-                    <span class="card-tag tag-us">États-Unis</span>
-                    <h3>Science, Health &amp; Environmental Reporting</h3>
-                    <div class="card-school">New York University (NYU)</div>
-                </div>
-                <p class="card-desc">Sciences de l'environnement, Journalisme, Creative Writing, Sciences médicales et Communication.</p>
-                <div class="card-meta">
-                    <div class="meta-item">
-                        <span>Admission</span>
-                        <strong>Début Janvier</strong>
-                    </div>
-                    <div class="meta-item">
-                        <span>Durée</span>
-                        <strong>16 mois</strong>
-                    </div>
-                </div>
-                <div class="card-extra">
-                    <strong>En bref :</strong> Très axé journalisme, sélectif.
-                </div>
-                <a href="https://journalism.nyu.edu/graduate/programs/science-health-and-environmental-reporting/" target="_blank" class="card-btn">Lien Officiel</a>
-            </div>
-
-            <!-- WUR COMMUNICATION -->
-            <div class="card" data-cat="conservation">
-                <div class="card-header">
-                    <span class="card-tag tag-nl">Pays-Bas</span>
-                    <h3>Communication, Health and Life Sciences</h3>
-                    <div class="card-school">Wageningen University</div>
-                </div>
-                <p class="card-desc">Master interdisciplinaire sur l'interface entre communication et sciences de la santé/sciences du vivant.</p>
-                <div class="card-meta">
-                    <div class="meta-item">
-                        <span>Admission</span>
-                        <strong>Consulter le site</strong>
-                    </div>
-                    <div class="meta-item">
-                        <span>Durée</span>
-                        <strong>24 mois</strong>
-                    </div>
-                </div>
-                <a href="https://www.wur.nl/en/education-programmes/master/msc-programmes/msc-communication-health-life-sciences.htm" target="_blank" class="card-btn">Lien Officiel</a>
-            </div>
-
-            <!-- EDINBURGH SCIENCE COMMUNICATION -->
-            <div class="card" data-cat="media">
-                <div class="card-header">
-                    <span class="card-tag tag-uk">Royaume-Uni</span>
-                    <h3>Science Communication and Public Engagement MSc</h3>
-                    <div class="card-school">University of Edinburgh</div>
-                </div>
-                <p class="card-desc">Vulgarisation et engagement du public. Cursus axé sur la transmission efficace et moderne des savoirs scientifiques.</p>
-                <div class="card-meta">
-                    <div class="meta-item">
-                        <span>Admission</span>
-                        <strong>Consulter le site</strong>
-                    </div>
-                    <div class="meta-item">
-                        <span>Durée</span>
-                        <strong>12 mois</strong>
-                    </div>
-                </div>
-                <a href="https://study.ed.ac.uk/programmes/postgraduate-taught/790-science-communication-and-public-engagement" target="_blank" class="card-btn">Lien Officiel</a>
-            </div>
-
-            <!-- OXFORD ENVIRONMENTAL CHANGE AND POLICY -->
-            <div class="card" data-cat="conservation">
-                <div class="card-header">
-                    <span class="card-tag tag-uk">Royaume-Uni</span>
-                    <h3>MSc in Environmental Change and Policy</h3>
-                    <div class="card-school">University of Oxford</div>
-                </div>
-                <p class="card-desc">Analyse des processus de changement environnemental et conception de politiques publiques d'adaptation.</p>
-                <div class="card-meta">
-                    <div class="meta-item">
-                        <span>Admission</span>
-                        <strong>Fin Janvier</strong>
-                    </div>
-                    <div class="meta-item">
-                        <span>Durée</span>
-                        <strong>12 mois</strong>
-                    </div>
-                </div>
-                <a href="https://www.ox.ac.uk/admissions/graduate/courses/msc-environmental-change-policy" target="_blank" class="card-btn">Lien Officiel</a>
-            </div>
-
-            <!-- KTH SUSTAINABLE URBAN PLANNING -->
-            <div class="card" data-cat="conservation">
-                <div class="card-header">
-                    <span class="card-tag tag-se">Suède</span>
-                    <h3>MSc Sustainable Urban Planning and Design</h3>
-                    <div class="card-school">KTH Stockholm</div>
-                </div>
-                <p class="card-desc">Planification urbaine durable, architecture et design environnemental pour faire face aux défis des métropoles de demain.</p>
-                <div class="card-meta">
-                    <div class="meta-item">
-                        <span>Admission</span>
-                        <strong>Janvier</strong>
-                    </div>
-                    <div class="meta-item">
-                        <span>Durée</span>
-                        <strong>24 mois</strong>
-                    </div>
-                </div>
-                <a href="https://www.kth.se/en/studies/master/sustainable-urban-planning-and-design" target="_blank" class="card-btn">Lien Officiel</a>
-            </div>
-
-            <!-- IMPERIAL SCIENCE COMMUNICATION -->
-            <div class="card" data-cat="media">
-                <div class="card-header">
-                    <span class="card-tag tag-uk">Royaume-Uni</span>
-                    <h3>MSc in Science Communication</h3>
-                    <div class="card-school">Imperial College London</div>
-                </div>
-                <p class="card-desc">Vulgarisation, Écriture créative (Creative Non-Fiction), Journalisme narratif et Médias.</p>
-                <div class="card-meta">
-                    <div class="meta-item">
-                        <span>Admission</span>
-                        <strong>Dès Novembre (Rolling)</strong>
-                    </div>
-                    <div class="meta-item">
-                        <span>Durée</span>
-                        <strong>12 mois</strong>
-                    </div>
-                </div>
-                <a href="https://www.imperial.ac.uk/study/courses/postgraduate-taught/science-communication/" target="_blank" class="card-btn">Lien Officiel</a>
-            </div>
-
-            <!-- PARIS CITE JCCS -->
-            <div class="card" data-cat="media">
-                <div class="card-header">
-                    <span class="card-tag tag-fr">France</span>
-                    <h3>Master JCCS / AJCS</h3>
-                    <div class="card-school">Université Paris Cité</div>
-                </div>
-                <p class="card-desc">Journalisme scientifique, Médiation culturelle, Écriture journalistique et Nouveaux médias (Podcasts/Vidéo).</p>
-                <div class="card-meta">
-                    <div class="meta-item">
-                        <span>Admission</span>
-                        <strong>MonMaster (Mars-Avril)</strong>
-                    </div>
-                    <div class="meta-item">
-                        <span>Durée</span>
-                        <strong>2 ans</strong>
-                    </div>
-                </div>
-                <a href="https://odf.u-paris.fr/fr/offre-de-formation/master-XB/arts-lettres-langues-ALL/cinema-et-audiovisuel-K2VO7AVS/master-cinema-et-audiovisuel-parcours-audiovisuel-journalisme-et-communication-scientifiques-JRQIRRWS.html" target="_blank" class="card-btn">Lien Officiel</a>
-            </div>
-
-            <!-- UvA AMSTERDAM -->
-            <div class="card" data-cat="media">
-                <div class="card-header">
-                    <span class="card-tag tag-nl">Pays-Bas</span>
-                    <h3>Master in Communication Science</h3>
-                    <div class="card-school">Université d'Amsterdam</div>
-                </div>
-                <p class="card-desc">Études sur les médias, l'influence des récits politiques et publics sur l'écologie.</p>
-                <div class="card-meta">
-                    <div class="meta-item">
-                        <span>Admission</span>
-                        <strong>1er Avril</strong>
-                    </div>
-                    <div class="meta-item">
-                        <span>Durée</span>
-                        <strong>12 à 24 mois</strong>
-                    </div>
-                </div>
-                <a href="https://www.uva.nl/en/about-the-uva/organisation/faculties/faculty-of-social-and-behavioural-sciences/education/communication-science/masters.html" target="_blank" class="card-btn">Lien Officiel</a>
-            </div>
-
-            <!-- MIT SCIENCE WRITING -->
-            <div class="card" data-cat="media">
-                <div class="card-header">
-                    <span class="card-tag tag-us">États-Unis</span>
-                    <h3>Graduate Program in Science Writing</h3>
-                    <div class="card-school">MIT</div>
-                </div>
-                <p class="card-desc">Écriture narrative de non-fiction et journalisme scientifique appliqué.</p>
-                <div class="card-meta">
-                    <div class="meta-item">
-                        <span>Admission</span>
-                        <strong>Mi-Décembre</strong>
-                    </div>
-                    <div class="meta-item">
-                        <span>Durée</span>
-                        <strong>12 mois</strong>
-                    </div>
-                </div>
-                <a href="https://sciwrite.mit.edu/" target="_blank" class="card-btn">Lien Officiel</a>
-            </div>
-
-            <!-- UCSC SANTA CRUZ -->
-            <div class="card" data-cat="media">
-                <div class="card-header">
-                    <span class="card-tag tag-us">États-Unis</span>
-                    <h3>Science Communication Program</h3>
-                    <div class="card-school">UC Santa Cruz</div>
-                </div>
-                <p class="card-desc">Techniques de reportage, d'enquête et d'écriture narrative scientifique.</p>
-                <div class="card-meta">
-                    <div class="meta-item">
-                        <span>Admission</span>
-                        <strong>Mi-Janvier</strong>
-                    </div>
-                    <div class="meta-item">
-                        <span>Durée</span>
-                        <strong>12 mois</strong>
-                    </div>
-                </div>
-                <a href="https://scicom.ucsc.edu" target="_blank" class="card-btn">Lien Officiel</a>
-            </div>
-
-            <!-- ANU CANBERRA -->
-            <div class="card" data-cat="media">
-                <div class="card-header">
-                    <span class="card-tag tag-au">Australie</span>
-                    <h3>Master of Science Communication</h3>
-                    <div class="card-school">Australian National University</div>
-                </div>
-                <p class="card-desc">Médiation, théâtre scientifique et journalisme de vulgarisation.</p>
-                <div class="card-meta">
-                    <div class="meta-item">
-                        <span>Admission</span>
-                        <strong>Novembre (pour Février)</strong>
-                    </div>
-                    <div class="meta-item">
-                        <span>Durée</span>
-                        <strong>24 mois</strong>
-                    </div>
-                </div>
-                <a href="https://programsandcourses.anu.edu.au/2027/program/MSCOM" target="_blank" class="card-btn">Lien Officiel</a>
-            </div>
-
-            <!-- LAURENTIAN CANADA -->
-            <div class="card" data-cat="media">
-                <div class="card-header">
-                    <span class="card-tag tag-ca">Canada</span>
-                    <h3>Science Communication (M.S.Com.)</h3>
-                    <div class="card-school">Université Laurentienne</div>
-                </div>
-                <p class="card-desc">Cursus en partenariat direct avec Science North. Très créatif et interactif.</p>
-                <div class="card-meta">
-                    <div class="meta-item">
-                        <span>Admission</span>
-                        <strong>1er Février</strong>
-                    </div>
-                    <div class="meta-item">
-                        <span>Durée</span>
-                        <strong>12 mois</strong>
-                    </div>
-                </div>
-                <a href="https://laurentian.ca/academics/program/science-communication" target="_blank" class="card-btn">Lien Officiel</a>
-            </div>
-
-            <!-- OTTAWA CANADA -->
-            <div class="card" data-cat="conservation">
-                <div class="card-header">
-                    <span class="card-tag tag-ca">Canada</span>
-                    <h3>Master of Arts in Communication (Science, Society &amp; Policy)</h3>
-                    <div class="card-school">Université d'Ottawa</div>
-                </div>
-                <p class="card-desc">Interface entre communication publique, évidences scientifiques et politiques gouvernementales.</p>
-                <div class="card-meta">
-                    <div class="meta-item">
-                        <span>Admission</span>
-                        <strong>Consulter le site</strong>
-                    </div>
-                    <div class="meta-item">
-                        <span>Durée</span>
-                        <strong>24 mois</strong>
-                    </div>
-                </div>
-                <a href="https://catalogue.uottawa.ca/en/graduate/master-arts-communication-specialization-science-society-policy/" target="_blank" class="card-btn">Lien Officiel</a>
-            </div>
-
-            <!-- UWE BRISTOL (UK) -->
-            <div class="card" data-cat="media humanities">
-                <div class="card-header">
-                    <span class="card-tag tag-uk">Royaume-Uni</span>
-                    <h3>MSc Science Communication</h3>
-                    <div class="card-school">UWE Bristol</div>
-                </div>
-                <p class="card-desc">Porté par la renommée Science Communication Unit. Très pratique (vidéo, podcasts, écriture) avec enseignement sous forme de blocs de cours.</p>
-                <div class="card-meta">
-                    <div class="meta-item">
-                        <span>Admission</span>
-                        <strong>Consulter le site</strong>
-                    </div>
-                    <div class="meta-item">
-                        <span>Durée</span>
-                        <strong>12 à 24 mois</strong>
-                    </div>
-                </div>
-                <a href="https://courses.uwe.ac.uk/P90012" target="_blank" class="card-btn">Lien Officiel</a>
-            </div>
-
-            <!-- MUNDUS JOURNALISM -->
-            <div class="card" data-cat="media">
-                <div class="card-header">
-                    <span class="card-tag tag-eu">Europe</span>
-                    <h3>Mundus Journalism (Joint Master)</h3>
-                    <div class="card-school">Aarhus Univ. / UvA Amsterdam / City London</div>
-                </div>
-                <p class="card-desc">Master conjoint européen d'excellence. Semestre 1 au Danemark, puis spécialisation en Journalisme et Environnement à Amsterdam ou Londres. Bourses complètes disponibles.</p>
-                <div class="card-meta">
-                    <div class="meta-item">
-                        <span>Admission</span>
-                        <strong>Fin Janvier / Début Février</strong>
-                    </div>
-                    <div class="meta-item">
-                        <span>Durée</span>
-                        <strong>24 mois</strong>
-                    </div>
-                </div>
-                <div class="card-warning">
-                    ⚠️ <strong>Attention :</strong> Ce master exige réglementairement au moins 3 mois d'expérience professionnelle préalable en journalisme (stages/piges).
-                </div>
-                <a href="https://mundusjournalism.com/" target="_blank" class="card-btn">Lien Officiel</a>
-            </div>
-
-            <!-- UC BERKELEY -->
-            <div class="card" data-cat="media">
-                <div class="card-header">
-                    <span class="card-tag tag-us">États-Unis</span>
-                    <h3>Master of Journalism (Environmental Track)</h3>
-                    <div class="card-school">UC Berkeley</div>
-                </div>
-                <p class="card-desc">Au sein d'une université d'élite mondiale. Pôle d'excellence en journalisme d'investigation et en narration multimédia sur les crises climatiques.</p>
-                <div class="card-meta">
-                    <div class="meta-item">
-                        <span>Admission</span>
-                        <strong>Début Décembre</strong>
-                    </div>
-                    <div class="meta-item">
-                        <span>Durée</span>
-                        <strong>2 ans</strong>
-                    </div>
-                </div>
-                <a href="https://journalism.berkeley.edu/" target="_blank" class="card-btn">Lien Officiel</a>
-            </div>
-
-            <!-- UEA CREATIVE WRITING -->
-            <div class="card" data-cat="humanities">
-                <div class="card-header">
-                    <span class="card-tag tag-uk">Royaume-Uni</span>
-                    <h3>MA Creative Writing Non-Fiction</h3>
-                    <div class="card-school">University of East Anglia</div>
-                </div>
-                <p class="card-desc">L'école d'écriture créative la plus prestigieuse du Royaume-Uni. Idéal pour explorer la forme de l'essai, l'écriture de voyage et la littérature environnementale (Nature Writing).</p>
-                <div class="card-meta">
-                    <div class="meta-item">
-                        <span>Admission</span>
-                        <strong>Au fil de l'eau</strong>
-                    </div>
-                    <div class="meta-item">
-                        <span>Durée</span>
-                        <strong>12 mois</strong>
-                    </div>
-                </div>
-                <a href="https://www.uea.ac.uk/course/postgraduate/ma-creative-writing-non-fiction" target="_blank" class="card-btn">Lien Officiel</a>
-            </div>
-
-
+            <!-- Rempli dynamiquement en JS -->
         </div>
 
         <!-- Comparison Table -->
@@ -868,112 +591,8 @@
                         <th>Atout Majeur</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Oxford</strong></td>
-                        <td>🇬🇧 UK</td>
-                        <td>Biodiversity, Conservation and Nature Recovery</td>
-                        <td>1 an</td>
-                        <td>Frais UK / Overseas</td>
-                        <td>Mélange sciences et sciences sociales</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Edinburgh</strong></td>
-                        <td>🇬🇧 UK</td>
-                        <td>Marine Systems and Policies</td>
-                        <td>1 an</td>
-                        <td>Frais UK / Overseas</td>
-                        <td>Travail de terrain (snorkelling) &amp; ONG</td>
-                    </tr>
-                    <tr>
-                        <td><strong>York</strong></td>
-                        <td>🇬🇧 UK</td>
-                        <td>Sustainability Studies</td>
-                        <td>1 à 3 ans</td>
-                        <td>Frais UK / Overseas</td>
-                        <td>Recherche quantitative et stats</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Leiden</strong></td>
-                        <td>🇳🇱 NL</td>
-                        <td>Literary Studies</td>
-                        <td>1 ou 2 ans</td>
-                        <td>~2.5k€ (Tarif UE)</td>
-                        <td>Spécialisation *Literature in Society*</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Bristol</strong></td>
-                        <td>🇬🇧 UK</td>
-                        <td>Environmental Humanities</td>
-                        <td>1 ou 2 ans</td>
-                        <td>Frais UK / Overseas</td>
-                        <td>Expositions, podcasts et documentaires</td>
-                    </tr>
-                    <tr>
-                        <td><strong>NYU</strong></td>
-                        <td>🇺🇸 US</td>
-                        <td>Science, Health &amp; Environmental Reporting</td>
-                        <td>16 mois</td>
-                        <td>~55k$</td>
-                        <td>Écriture narrative de haut niveau</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Wageningen</strong></td>
-                        <td>🇳🇱 NL</td>
-                        <td>Communication, Health and Life Sciences</td>
-                        <td>2 ans</td>
-                        <td>~2.5k€ (Tarif UE)</td>
-                        <td>Communication des sciences du vivant</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Imperial College</strong></td>
-                        <td>🇬🇧 UK</td>
-                        <td>Science Communication</td>
-                        <td>1 an</td>
-                        <td>~28k£</td>
-                        <td>Vulgarisation &amp; Journalisme narratif</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Paris Cité</strong></td>
-                        <td>🇫🇷 FR</td>
-                        <td>Master JCCS</td>
-                        <td>2 ans</td>
-                        <td>~250€</td>
-                        <td>M2 en alternance (apprentissage)</td>
-                    </tr>
-                    <tr>
-                        <td><strong>UWE Bristol</strong></td>
-                        <td>🇬🇧 UK</td>
-                        <td>Science Communication</td>
-                        <td>1 ou 2 ans</td>
-                        <td>Frais UK / Overseas</td>
-                        <td>Parcours très pratique et modulaire</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Erasmus Mundus</strong></td>
-                        <td>🇪🇺 EU</td>
-                        <td>Mundus Journalism (Env.)</td>
-                        <td>2 ans</td>
-                        <td>Variable (Bourses complètes dispo)</td>
-                        <td>Semestre 1 Danemark, Semestre 2 Amsterdam/Londres</td>
-                    </tr>
-                    <tr>
-                        <td><strong>UC Berkeley</strong></td>
-                        <td>🇺🇸 US</td>
-                        <td>Journalism (Environmental)</td>
-                        <td>2 ans</td>
-                        <td>~40k$ / an</td>
-                        <td>Investigation et narration multimédia de pointe</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Univ. East Anglia</strong></td>
-                        <td>🇬🇧 UK</td>
-                        <td>Creative Writing Non-Fiction</td>
-                        <td>1 an</td>
-                        <td>Frais UK / Overseas</td>
-                        <td>Pionnier en Nature Writing et essais littéraires</td>
-                    </tr>
-
+                <tbody id="comparisonTableBody">
+                    <!-- Rempli dynamiquement en JS -->
                 </tbody>
             </table>
         </div>
@@ -984,34 +603,657 @@
 
     </div>
 
+    <!-- Add Master Modal -->
+    <div class="modal" id="addMasterModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Ajouter un nouveau Master</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="addMasterForm" onsubmit="saveNewMaster(event)">
+                <div class="form-group">
+                    <label for="masterName">Nom du Programme *</label>
+                    <input type="text" id="masterName" class="form-control" placeholder="ex: MSc in Climate Change" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="masterSchool">Université / École *</label>
+                        <input type="text" id="masterSchool" class="form-control" placeholder="ex: Sorbonne Université" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="masterCountry">Pays *</label>
+                        <select id="masterCountry" class="form-control" required>
+                            <option value="FR">France</option>
+                            <option value="UK">Royaume-Uni</option>
+                            <option value="US">États-Unis</option>
+                            <option value="NL">Pays-Bas</option>
+                            <option value="CA">Canada</option>
+                            <option value="SE">Suède</option>
+                            <option value="AU">Australie</option>
+                            <option value="EU">Europe (Joint)</option>
+                            <option value="NZ">Nouvelle-Zélande</option>
+                            <option value="OTHER">Autre</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Catégories d'appartenance *</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="catConservation" value="conservation"> Conservation &amp; Écologie
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="catMedia" value="media"> Journalisme &amp; Médias
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="catHumanities" value="humanities"> Humanités &amp; Écriture
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="masterDesc">Description courte du Master *</label>
+                    <textarea id="masterDesc" class="form-control" rows="3" placeholder="Présentation du programme, des cours phares..." required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="masterAdmission">Admission / Dates Limites</label>
+                        <input type="text" id="masterAdmission" class="form-control" placeholder="ex: Fin Janvier">
+                    </div>
+                    <div class="form-group">
+                        <label for="masterDuration">Durée du cursus</label>
+                        <input type="text" id="masterDuration" class="form-control" placeholder="ex: 12 mois">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="masterExtra">Infos complémentaires (Atout Majeur)</label>
+                        <input type="text" id="masterExtra" class="form-control" placeholder="ex: Stage obligatoire, 20 places...">
+                    </div>
+                    <div class="form-group">
+                        <label for="masterCost">Coût Estimé</label>
+                        <input type="text" id="masterCost" class="form-control" placeholder="ex: ~2.5k€/an ou Gratuit">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="masterLink">Lien Officiel (URL)</label>
+                    <input type="url" id="masterLink" class="form-control" placeholder="https://example.com/master">
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label" style="font-weight: 600; margin-top: 10px;">
+                        <input type="checkbox" id="masterFavorite"> ❤️ Ajouter aux Favoris (Coup de cœur)
+                    </label>
+                </div>
+                <button type="submit" class="submit-btn">Sauvegarder le Master</button>
+            </form>
+        </div>
+    </div>
+
     <script>
+        // Liste des pays et styles
+        const countryConfig = {
+            'FR': { label: 'France', tagClass: 'tag-fr' },
+            'UK': { label: 'Royaume-Uni', tagClass: 'tag-uk' },
+            'US': { label: 'États-Unis', tagClass: 'tag-us' },
+            'NL': { label: 'Pays-Bas', tagClass: 'tag-nl' },
+            'CA': { label: 'Canada', tagClass: 'tag-ca' },
+            'SE': { label: 'Suède', tagClass: 'tag-se' },
+            'AU': { label: 'Australie', tagClass: 'tag-au' },
+            'EU': { label: 'Europe', tagClass: 'tag-eu' },
+            'NZ': { label: 'N. Zélande', tagClass: 'tag-nz' },
+            'OTHER': { label: 'International', tagClass: 'tag-other' }
+        };
+
+        // Liste des masters codés en dur à l'origine
+        const defaultMasters = [
+            {
+                id: "def_oxford",
+                name: "Biodiversity, Conservation and Nature Recovery",
+                school: "University of Oxford",
+                country: "UK",
+                categories: ["conservation"],
+                desc: "Master mêlant sciences naturelles et sciences sociales. Idéal pour approfondir les enjeux de conservation et de restauration écologique.",
+                admission: "Novembre & Fin Janvier",
+                duration: "12 mois",
+                extra: "25 places (environ 170 demandes/an).",
+                cost: "Frais UK / Overseas",
+                link: "https://www.ox.ac.uk/admissions/graduate/courses/msc-biodiversity-conservation-nature-recovery",
+                isFavorite: true,
+                isDefault: true
+            },
+            {
+                id: "def_edinburgh_marine",
+                name: "Marine Systems and Policies MSc",
+                school: "University of Edinburgh",
+                country: "UK",
+                categories: ["conservation"],
+                desc: "Spécialisé en sciences marines et politiques publiques. Inclut du travail de terrain et de solides connexions avec des ONG.",
+                admission: "3 rounds (Déc, Mars, Mai)",
+                duration: "12 à 24 mois",
+                extra: "Fieldwork + skills (snorkelling etc) - contact avec les ONG.",
+                cost: "Frais UK / Overseas",
+                link: "https://study.ed.ac.uk/programmes/postgraduate-taught/872-marine-systems-and-policies",
+                isFavorite: false,
+                isDefault: true
+            },
+            {
+                id: "def_york_sustainability",
+                name: "MA Sustainability Studies",
+                school: "University of York",
+                country: "UK",
+                categories: ["conservation"],
+                desc: "Sciences du développement durable, anthropologie, géographie, biologie, sciences de la conservation et histoire.",
+                admission: "Au fil de l'eau",
+                duration: "12 à 36 mois",
+                extra: "Équivalent en MSc disponible. Recherche et statistiques +++.",
+                cost: "Frais UK / Overseas",
+                link: "https://www.york.ac.uk/study/postgraduate-taught/courses/ma-sustainability-studies/",
+                isFavorite: false,
+                isDefault: true
+            },
+            {
+                id: "def_leiden",
+                name: "Literary Studies (MA)",
+                school: "Leiden University",
+                country: "NL",
+                categories: ["humanities"],
+                desc: "Littérature, Humanités, Société, Culture, Sciences du langage. Spécialisation english literature + culture ou Literature in Society.",
+                admission: "1er Avril (pour Septembre)",
+                duration: "12 à 24 mois",
+                extra: "Qualité académique Leiden reconnue.",
+                cost: "~2.5k€ (Tarif UE)",
+                link: "https://www.universiteitleiden.nl/en/education/study-programmes/master/literary-studies",
+                isFavorite: false,
+                isDefault: true
+            },
+            {
+                id: "def_york_env_comm",
+                name: "MSc Environmental Sustainability Education & Comm",
+                school: "University of York",
+                country: "UK",
+                categories: ["conservation", "humanities"],
+                desc: "Sciences du développement durable, communication et sciences sociales. Plus axé sur l'éducation et la transmission.",
+                admission: "Au fil de l'eau",
+                duration: "12 mois",
+                extra: "Apprentissage des techniques de médiation.",
+                cost: "Frais UK / Overseas",
+                link: "https://www.york.ac.uk/study/postgraduate-taught/courses/msc-environmental-sustainability-communication/",
+                isFavorite: false,
+                isDefault: true
+            },
+            {
+                id: "def_bristol_humanities",
+                name: "MA Environmental Humanities",
+                school: "University of Bristol",
+                country: "UK",
+                categories: ["humanities"],
+                desc: "Humanités, Sciences de l'environnement, Sciences du comportement, philosophie et anthropologie.",
+                admission: "Fin Août",
+                duration: "12 à 24 mois",
+                extra: "Plusieurs formes de comm (expositions, documentaires, podcasts, journalisme).",
+                cost: "Frais UK / Overseas",
+                link: "https://www.bristol.ac.uk/study/postgraduate/taught/ma-environmental-humanities/",
+                isFavorite: false,
+                isDefault: true
+            },
+            {
+                id: "def_nyu_sherp",
+                name: "Science, Health & Environmental Reporting",
+                school: "New York University (NYU)",
+                country: "US",
+                categories: ["media"],
+                desc: "Sciences de l'environnement, Journalisme, Creative Writing, Sciences médicales et Communication.",
+                admission: "Début Janvier",
+                duration: "16 mois",
+                extra: "Très axé journalisme professionnel, hyper sélectif.",
+                cost: "~55k$",
+                link: "https://journalism.nyu.edu/graduate/programs/science-health-and-environmental-reporting/",
+                isFavorite: false,
+                isDefault: true
+            },
+            {
+                id: "def_wur_comm",
+                name: "Communication, Health and Life Sciences",
+                school: "Wageningen University",
+                country: "NL",
+                categories: ["conservation"],
+                desc: "Master interdisciplinaire sur l'interface entre communication et sciences de la santé/sciences du vivant.",
+                admission: "Consulter le site",
+                duration: "24 mois",
+                extra: "Excellente réputation sur les sciences environnementales.",
+                cost: "~2.5k€ (Tarif UE)",
+                link: "https://www.wur.nl/en/education-programmes/master/msc-programmes/msc-communication-health-life-sciences.htm",
+                isFavorite: false,
+                isDefault: true
+            },
+            {
+                id: "def_edinburgh_science_comm",
+                name: "Science Communication and Public Engagement MSc",
+                school: "University of Edinburgh",
+                country: "UK",
+                categories: ["media"],
+                desc: "Vulgarisation et engagement du public. Cursus axé sur la transmission efficace et moderne des savoirs scientifiques.",
+                admission: "Consulter le site",
+                duration: "12 mois",
+                extra: "Projets pratiques de vulgarisation.",
+                cost: "Frais UK / Overseas",
+                link: "https://study.ed.ac.uk/programmes/postgraduate-taught/790-science-communication-and-public-engagement",
+                isFavorite: false,
+                isDefault: true
+            },
+            {
+                id: "def_oxford_env_change",
+                name: "MSc in Environmental Change and Policy",
+                school: "University of Oxford",
+                country: "UK",
+                categories: ["conservation"],
+                desc: "Analyse des processus de changement environnemental et conception de politiques publiques d'adaptation.",
+                admission: "Fin Janvier",
+                duration: "12 mois",
+                extra: "Leadership mondial de recherche.",
+                cost: "Frais UK / Overseas",
+                link: "https://www.ox.ac.uk/admissions/graduate/courses/msc-environmental-change-policy",
+                isFavorite: false,
+                isDefault: true
+            },
+            {
+                id: "def_kth_urban",
+                name: "MSc Sustainable Urban Planning and Design",
+                school: "KTH Stockholm",
+                country: "SE",
+                categories: ["conservation"],
+                desc: "Planification urbaine durable, architecture et design environnemental pour faire face aux défis des métropoles de demain.",
+                admission: "Janvier",
+                duration: "24 mois",
+                extra: "Focus éco-conception suédoise.",
+                cost: "~2.5k€ (Tarif UE)",
+                link: "https://www.kth.se/en/studies/master/sustainable-urban-planning-and-design",
+                isFavorite: false,
+                isDefault: true
+            },
+            {
+                id: "def_imperial_comm",
+                name: "MSc in Science Communication",
+                school: "Imperial College London",
+                country: "UK",
+                categories: ["media"],
+                desc: "Vulgarisation, Écriture créative (Creative Non-Fiction), Journalisme narratif et Médias.",
+                admission: "Dès Novembre (Rolling)",
+                duration: "12 mois",
+                extra: "Accès à des réseaux de médias de renommée mondiale.",
+                cost: "~28k£",
+                link: "https://www.imperial.ac.uk/study/courses/postgraduate-taught/science-communication/",
+                isFavorite: false,
+                isDefault: true
+            },
+            {
+                id: "def_parisc_jccs",
+                name: "Master JCCS / AJCS",
+                school: "Université Paris Cité",
+                country: "FR",
+                categories: ["media"],
+                desc: "Journalisme scientifique, Médiation culturelle, Écriture journalistique et Nouveaux médias (Podcasts/Vidéo).",
+                admission: "MonMaster (Mars-Avril)",
+                duration: "2 ans",
+                extra: "M2 en alternance (apprentissage).",
+                cost: "~250€",
+                link: "https://odf.u-paris.fr/fr/offre-de-formation/master-XB/arts-lettres-langues-ALL/cinema-et-audiovisuel-K2VO7AVS/master-cinema-et-audiovisuel-parcours-audiovisuel-journalisme-et-communication-scientifiques-JRQIRRWS.html",
+                isFavorite: false,
+                isDefault: true
+            },
+            {
+                id: "def_uva_comm",
+                name: "Master in Communication Science",
+                school: "Université d'Amsterdam",
+                country: "NL",
+                categories: ["media"],
+                desc: "Études sur les médias, l'influence des récits politiques et publics sur l'écologie.",
+                admission: "1er Avril",
+                duration: "12 à 24 mois",
+                extra: "N°1 mondial en sciences de la communication.",
+                cost: "~2.5k€ (Tarif UE)",
+                link: "https://www.uva.nl/en/about-the-uva/organisation/faculties/faculty-of-social-and-behavioural-sciences/education/communication-science/masters.html",
+                isFavorite: false,
+                isDefault: true
+            },
+            {
+                id: "def_mit_writing",
+                name: "Graduate Program in Science Writing",
+                school: "MIT",
+                country: "US",
+                categories: ["media"],
+                desc: "Écriture narrative de non-fiction et journalisme scientifique appliqué.",
+                admission: "Mi-Décembre",
+                duration: "12 mois",
+                extra: "Professeurs lauréats du prix Pulitzer.",
+                cost: "~55k$",
+                link: "https://sciwrite.mit.edu/",
+                isFavorite: false,
+                isDefault: true
+            },
+            {
+                id: "def_ucsc_writing",
+                name: "Science Communication Program",
+                school: "UC Santa Cruz",
+                country: "US",
+                categories: ["media"],
+                desc: "Techniques de reportage, d'enquête et d'écriture narrative scientifique.",
+                admission: "Mi-Janvier",
+                duration: "12 mois",
+                extra: "Seul programme mondial réservé aux personnes ayant déjà un background en sciences.",
+                cost: "~35k$",
+                link: "https://scicom.ucsc.edu",
+                isFavorite: false,
+                isDefault: true
+            },
+            {
+                id: "def_anu_comm",
+                name: "Master of Science Communication",
+                school: "Australian National University",
+                country: "AU",
+                categories: ["media"],
+                desc: "Médiation, théâtre scientifique et journalisme de vulgarisation.",
+                admission: "Novembre (pour Février)",
+                duration: "24 mois",
+                extra: "Leader de la médiation scientifique en Océanie.",
+                cost: "Frais AU / International",
+                link: "https://programsandcourses.anu.edu.au/2027/program/MSCOM",
+                isFavorite: false,
+                isDefault: true
+            },
+            {
+                id: "def_laurentian_comm",
+                name: "Science Communication (M.S.Com.)",
+                school: "Université Laurentienne",
+                country: "CA",
+                categories: ["media"],
+                desc: "Cursus en partenariat direct avec Science North. Très créatif et interactif.",
+                admission: "1er Février",
+                duration: "12 mois",
+                extra: "Seul programme bilingue de ce genre au Canada.",
+                cost: "~15k$",
+                link: "https://laurentian.ca/academics/program/science-communication",
+                isFavorite: false,
+                isDefault: true
+            },
+            {
+                id: "def_ottawa_comm",
+                name: "Master of Arts in Communication (Science, Society & Policy)",
+                school: "Université d'Ottawa",
+                country: "CA",
+                categories: ["conservation"],
+                desc: "Interface entre communication publique, évidences scientifiques et politiques gouvernementales.",
+                admission: "Consulter le site",
+                duration: "24 mois",
+                extra: "Localisation clé dans la capitale fédérale.",
+                cost: "~15k$",
+                link: "https://catalogue.uottawa.ca/en/graduate/master-arts-communication-specialization-science-society-policy/",
+                isFavorite: false,
+                isDefault: true
+            },
+            {
+                id: "def_uwe_comm",
+                name: "MSc Science Communication",
+                school: "UWE Bristol",
+                country: "UK",
+                categories: ["media", "humanities"],
+                desc: "Porté par la renommée Science Communication Unit. Très pratique (vidéo, podcasts, écriture) avec enseignement sous forme de blocs de cours.",
+                admission: "Consulter le site",
+                duration: "12 à 24 mois",
+                extra: "Très flexible pour étudier à temps partiel.",
+                cost: "Frais UK / Overseas",
+                link: "https://courses.uwe.ac.uk/P90012",
+                isFavorite: false,
+                isDefault: true
+            },
+            {
+                id: "def_mundus_journalism",
+                name: "Mundus Journalism (Joint Master)",
+                school: "Aarhus Univ. / UvA Amsterdam / City London",
+                country: "EU",
+                categories: ["media"],
+                desc: "Master conjoint européen d'excellence. Semestre 1 au Danemark, puis spécialisation en Journalisme et Environnement à Amsterdam ou Londres. Bourses complètes disponibles.",
+                admission: "Fin Janvier / Début Février",
+                duration: "24 mois",
+                extra: "⚠️ Attention : Ce master exige réglementairement au moins 3 mois d'expérience professionnelle en journalisme.",
+                cost: "Variable (Bourses complètes dispo)",
+                link: "https://mundusjournalism.com/",
+                isFavorite: false,
+                isDefault: true
+            },
+            {
+                id: "def_berkeley_journalism",
+                name: "Master of Journalism (Environmental Track)",
+                school: "UC Berkeley",
+                country: "US",
+                categories: ["media"],
+                desc: "Au sein d'une université d'élite mondiale. Pôle d'excellence en journalisme d'investigation et en narration multimédia sur les crises climatiques.",
+                admission: "Début Décembre",
+                duration: "2 ans",
+                extra: "Projets de terrain réguliers.",
+                cost: "~40k$ / an",
+                link: "https://journalism.berkeley.edu/",
+                isFavorite: false,
+                isDefault: true
+            },
+            {
+                id: "def_uea_writing",
+                name: "MA Creative Writing Non-Fiction",
+                school: "University of East Anglia",
+                country: "UK",
+                categories: ["humanities"],
+                desc: "L'école d'écriture créative la plus prestigieuse du Royaume-Uni. Idéal pour explorer la forme de l'essai, l'écriture de voyage et la littérature environnementale (Nature Writing).",
+                admission: "Au fil de l'eau",
+                duration: "12 mois",
+                extra: "Anciens élèves célèbres comme Kazuo Ishiguro.",
+                cost: "Frais UK / Overseas",
+                link: "https://www.uea.ac.uk/course/postgraduate/ma-creative-writing-non-fiction",
+                isFavorite: false,
+                isDefault: true
+            }
+        ];
+
+        // Global State: fusionne les valeurs par défaut et le localStorage
+        let currentMasters = [];
+        let currentFilter = 'all';
+
+        // Initialisation
+        window.addEventListener('DOMContentLoaded', () => {
+            loadMasters();
+            renderAll();
+        });
+
+        // Charger les masters
+        function loadMasters() {
+            const userMasters = JSON.parse(localStorage.getItem('user_added_masters')) || [];
+            currentMasters = [...defaultMasters, ...userMasters];
+        }
+
+        // Enregistrer les masters customisés
+        function saveUserMasters(userList) {
+            localStorage.setItem('user_added_masters', JSON.stringify(userList));
+            loadMasters();
+            renderAll();
+        }
+
+        // Rendu global de la page
+        function renderAll() {
+            renderCards();
+            renderTable();
+        }
+
+        // Rendu des cartes de Masters
+        function renderCards() {
+            const grid = document.getElementById('programsGrid');
+            grid.innerHTML = '';
+
+            const filtered = currentMasters.filter(m => {
+                if (currentFilter === 'all') return true;
+                if (currentFilter === 'fav') return m.isFavorite;
+                return m.categories.includes(currentFilter);
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px; border: 1px dashed var(--border-color); border-radius: 18px; background: rgba(255,255,255,0.01)">Aucun master ne correspond à ce filtre.</div>`;
+                return;
+            }
+
+            filtered.forEach(master => {
+                const countryInfo = countryConfig[master.country] || countryConfig['OTHER'];
+                
+                const card = document.createElement('div');
+                card.className = `card ${master.isFavorite ? 'is-favorite' : ''}`;
+                card.setAttribute('data-cat', master.categories.join(' '));
+
+                let favoriteSpan = master.isFavorite ? `<span class="fav-indicator">❤️ Coup de cœur</span>` : '';
+                
+                // Différencier l'alerte pour les requis de Mundus
+                let alertHtml = '';
+                if (master.name.includes('Mundus')) {
+                    alertHtml = `
+                        <div class="card-warning">
+                            ⚠️ <strong>Attention :</strong> Ce master exige au moins 3 mois d'expérience en journalisme (stages/piges).
+                        </div>
+                    `;
+                }
+
+                // Bouton de suppression pour les masters créés par l'utilisateur
+                let deleteBtnHtml = '';
+                if (!master.isDefault) {
+                    deleteBtnHtml = `
+                        <button class="delete-card-btn" onclick="deleteMaster('${master.id}')" title="Supprimer ce master">
+                            &times;
+                        </button>
+                    `;
+                }
+
+                card.innerHTML = `
+                    ${favoriteSpan}
+                    <div class="card-header">
+                        <span class="card-tag ${countryInfo.tagClass}">${countryInfo.label}</span>
+                        <h3>${escapeHtml(master.name)}</h3>
+                        <div class="card-school">${escapeHtml(master.school)}</div>
+                    </div>
+                    <p class="card-desc">${escapeHtml(master.desc)}</p>
+                    <div class="card-meta">
+                        <div class="meta-item">
+                            <span>Admission</span>
+                            <strong>${escapeHtml(master.admission || 'Non spécifié')}</strong>
+                        </div>
+                        <div class="meta-item">
+                            <span>Durée</span>
+                            <strong>${escapeHtml(master.duration || 'Non spécifié')}</strong>
+                        </div>
+                    </div>
+                    ${master.extra ? `<div class="card-extra"><strong>Infos :</strong> ${escapeHtml(master.extra)}</div>` : ''}
+                    ${alertHtml}
+                    ${master.link ? `<a href="${master.link}" target="_blank" class="card-btn">Lien Officiel</a>` : ''}
+                    ${deleteBtnHtml}
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        // Rendu du tableau comparatif
+        function renderTable() {
+            const tbody = document.getElementById('comparisonTableBody');
+            tbody.innerHTML = '';
+
+            currentMasters.forEach(master => {
+                const tr = document.createElement('tr');
+                const flagMap = { 'FR': '🇫🇷', 'UK': '🇬🇧', 'US': '🇺🇸', 'NL': '🇳🇱', 'CA': '🇨🇦', 'SE': '🇸🇪', 'AU': '🇦🇺', 'EU': '🇪🇺', 'NZ': '🇳🇿', 'OTHER': '🌐' };
+                const flag = flagMap[master.country] || '🌐';
+
+                tr.innerHTML = `
+                    <td><strong>${escapeHtml(master.school)}</strong></td>
+                    <td>${flag} ${master.country}</td>
+                    <td>${escapeHtml(master.name)}</td>
+                    <td>${escapeHtml(master.duration || '-')}</td>
+                    <td>${escapeHtml(master.cost || '-')}</td>
+                    <td>${escapeHtml(master.extra || 'Non spécifié')}</td>
+                `;
+
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Filtres
         function filterCategory(category, button) {
-            // Remove active class from all buttons
             const buttons = document.querySelectorAll('.filter-btn');
             buttons.forEach(btn => btn.classList.remove('active'));
-            
-            // Add active class to clicked button
             button.classList.add('active');
 
-            const cards = document.querySelectorAll('.card');
-            cards.forEach(card => {
-                if (category === 'all') {
-                    card.style.display = 'flex';
-                } else if (category === 'fav') {
-                    if (card.classList.contains('is-favorite')) {
-                        card.style.display = 'flex';
-                    } else {
-                        card.style.display = 'none';
-                    }
-                } else {
-                    const cardCats = card.getAttribute('data-cat') || '';
-                    if (cardCats.includes(category)) {
-                        card.style.display = 'flex';
-                    } else {
-                        card.style.display = 'none';
-                    }
-                }
-            });
+            currentFilter = category;
+            renderCards();
+        }
+
+        // Modals
+        function openModal() {
+            document.getElementById('addMasterModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('addMasterModal').classList.remove('active');
+            document.getElementById('addMasterForm').reset();
+        }
+
+        // Sauvegarde d'un nouveau master
+        function saveNewMaster(event) {
+            event.preventDefault();
+
+            // Récupérer les catégories cochées
+            const categories = [];
+            if (document.getElementById('catConservation').checked) categories.push('conservation');
+            if (document.getElementById('catMedia').checked) categories.push('media');
+            if (document.getElementById('catHumanities').checked) categories.push('humanities');
+
+            if (categories.length === 0) {
+                alert("Veuillez sélectionner au moins une catégorie d'appartenance.");
+                return;
+            }
+
+            const newMaster = {
+                id: 'custom_' + Date.now(),
+                name: document.getElementById('masterName').value,
+                school: document.getElementById('masterSchool').value,
+                country: document.getElementById('masterCountry').value,
+                categories: categories,
+                desc: document.getElementById('masterDesc').value,
+                admission: document.getElementById('masterAdmission').value || 'Non spécifié',
+                duration: document.getElementById('masterDuration').value || 'Non spécifié',
+                extra: document.getElementById('masterExtra').value || '',
+                cost: document.getElementById('masterCost').value || '-',
+                link: document.getElementById('masterLink').value || '',
+                isFavorite: document.getElementById('masterFavorite').checked,
+                isDefault: false
+            };
+
+            const userMasters = JSON.parse(localStorage.getItem('user_added_masters')) || [];
+            userMasters.push(newMaster);
+            saveUserMasters(userMasters);
+
+            closeModal();
+        }
+
+        // Supprimer un master
+        function deleteMaster(id) {
+            if (confirm("Voulez-vous vraiment supprimer ce master ?")) {
+                const userMasters = JSON.parse(localStorage.getItem('user_added_masters')) || [];
+                const updated = userMasters.filter(m => m.id !== id);
+                saveUserMasters(updated);
+            }
+        }
+
+        // Échappement HTML basique contre les injections
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, m => map[m]);
         }
     </script>
 </body>
